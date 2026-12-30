@@ -1,0 +1,8 @@
+{
+  "name": "pulse-status",
+  "main": "../src/edge.ts",
+  "compatibility_date": "2026-01-15",
+  "assets": { "directory": "../dist/site", "binding": "ASSETS" },
+  "triggers": { "crons": ["*/5 * * * *"] },
+  "d1_databases": [{ "binding": "DB", "database_name": "pulse-history", "database_id": "REPLACE_WITH_PRIVATE_DATABASE_ID" }]
+}

@@ -1,0 +1,25 @@
+{
+  "name": "pulse-monitor",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc && node tools/build.mjs",
+    "start": "node dist/src/server.js",
+    "dev": "npm run build && npm start",
+    "test": "npm run build && node --test dist/test/*.test.js",
+    "check": "tsc --noEmit && node --check public/app.js && node --check web/screen.js && node --check web/replay.js",
+    "preview": "npm run build && node tools/preview.mjs",
+    "bench": "npm run build && node tools/bench.mjs"
+  },
+  "dependencies": {
+    "@sudhanshu1402/keel": "1.0.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "~5.9.3"
+  }
+}

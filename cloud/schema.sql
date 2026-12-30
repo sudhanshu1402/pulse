@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS pulse (
+  id INTEGER PRIMARY KEY CHECK(id = 1),
+  slot INTEGER NOT NULL,
+  body TEXT NOT NULL,
+  pending TEXT NOT NULL
+);

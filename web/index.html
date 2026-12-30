@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pulse · Reliability report</title>
+<meta name="description" content="Check results, response times and a hands-on Keel recovery experiment.">
+<link rel="icon" href="pulse.svg"><link rel="stylesheet" href="screen.css"><script type="module" src="screen.js"></script></head>
+<body><header><div><a href="./" class="word"><img src="pulse.svg" width="34" height="34" alt="">Pulse</a>
+<nav><a href="#report">Status</a><a href="#experiment">Recovery lab ↗</a></nav></div></header>
+<main>
+<section id="report">
+<div class="hero"><div><div class="kicker"><i></i> <span id="mode">System status</span></div>
+<h1 id="health">Checking systems…</h1><p id="stamp" role="status">Waiting for measurements.</p></div>
+<svg id="art" viewBox="0 0 500 200" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+<div class="title"><h2>Check history</h2><span>90 days · UTC</span></div>
+<div id="history" class="panel"></div>
+<div class="legend"><span><i></i> Passed</span><span><i class="partial"></i> Mixed</span><span><i class="bad"></i> Failed</span><span><i class="missing"></i> No checks</span></div>
+<div class="title"><h2>Response time</h2><select aria-label="Chart window" id="range"><option value="1">1 hour</option><option value="24">24 hours</option><option value="90">90 days</option></select></div>
+<div class="panel chart"><div id="chart-name"></div><div id="plot"></div><p id="caption"></p>
+<details><summary>View recorded values</summary><div class="scroll"><table><thead><tr><th>Time (UTC)</th><th>Passed</th><th>Mean response</th></tr></thead><tbody id="values"></tbody></table></div></details></div>
+<p class="fine">Select a page above to inspect it. A pass requires a successful HTTP response and the expected text. Missing checks are excluded. Two consecutive failures confirm an incident.</p>
+</section>
+<section id="experiment">
+<div class="title"><h2>Recovery lab</h2><span>Runs in this tab</span></div>
+<div class="lab">
+<div class="kicker">Keel · Interactive experiment</div>
+<h2>Pull the plug.</h2>
+<p>Stop a worker just after it saves a receipt. Restart it and see which steps run again.</p>
+<div class="steps"><div>Validate order<b id="validated">0</b></div><div>Issue receipt<b id="issued">0</b></div><div>Deliver receipt<b id="delivered">0</b></div></div>
+<div class="controls"><button id="run">Start sample order</button><button id="reset">Reset</button></div>
+<p role="status" id="event">Synthetic order D-104. No payments or messages leave this tab.</p>
+</div></section>
+<footer><a href="https://sudhanshu1402.github.io/">Sudhanshu Singh ↗</a><a href="https://github.com/sudhanshu1402/keel">Powered by Keel ↗</a></footer>
+</main></body></html>

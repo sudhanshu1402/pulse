@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark"><title>Pulse · System status</title>
+<link rel="icon" href="/pulse.svg"><link rel="stylesheet" href="/style.css">
+<script defer src="/app.js"></script></head>
+<body>
+<header><div class="wrap bar">
+<a href="#overview" class="brand"><img src="/pulse.svg" width="36" alt="">Pulse</a>
+<nav aria-label="Views"><a href="#overview">Overview</a><a href="#incidents">Incidents</a><a href="#lab">Test lab</a></nav>
+<div class="actions"><button id="alerts"><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 6-3 9h18c0-3-3-2-3-9M10 21h4"/></svg><span>Alerts off</span></button>
+<button id="theme" aria-label="Switch color theme" title="Switch color theme"><svg viewBox="0 0 24 24"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg></button></div>
+</div></header>
+<main class="wrap">
+<noscript>Enable JavaScript to see the latest check results.</noscript>
+<div id="message" role="status" hidden></div>
+<section class="hero" id="hero">
+<svg id="waves" viewBox="0 0 640 230" preserveAspectRatio="none" aria-hidden="true"></svg>
+<div class="eyeline"><i class="beacon"></i><span id="mode">LOCAL MONITOR</span></div>
+<h1 id="headline" aria-live="polite">Checking systems…</h1>
+<p id="note">Waiting for the first measurements.</p>
+<div class="numbers">
+<div><span>Operational</span><b id="online">–</b></div>
+<div><span>Checks passed</span><b id="ratio">–</b></div>
+<div><span>Median response</span><b id="latency">–</b></div>
+</div>
+</section>
+<div class="heading"><h2 id="heading">Monitors</h2>
+<div class="switch" id="period" role="group" aria-label="Measurement window"><button data-h="1">1h</button><button data-h="24" aria-pressed="true">24h</button><button data-h="168">7d</button></div></div>
+<div id="content"></div>
+<footer><div><i></i><span id="schedule">Checks every 5 minutes</span></div><button id="csv" class="plain"><svg viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Export CSV</button></footer>
+</main>
+<dialog id="modal"><div id="dialog-body"></div><button class="close" id="close" aria-label="Close details"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></dialog>
+</body></html>

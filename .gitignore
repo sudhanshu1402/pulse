@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.pulse/
+*.log
+.DS_Store
+.wrangler/
+cloud/wrangler.jsonc
+.dev.vars*
+.env*

@@ -1,0 +1,6 @@
+[
+  {"id":"portfolio","name":"Personal portfolio","url":"https://sudhanshu1402.github.io/","contains":"I build backends"},
+  {"id":"architecture","name":"System Design Portal","url":"https://system-design-portal.vercel.app/","contains":"Systems Architecture"},
+  {"id":"studio","name":"Keel playground","url":"https://sudhanshu1402.github.io/studio/","contains":"Keel playground"},
+  {"id":"recovery","name":"Crash lab","url":"https://sudhanshu1402.github.io/recovery/","contains":"Local crash experiment"}
+]
