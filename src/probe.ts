@@ -1,3 +1,4 @@
+import {checkAssets} from './assets.js';
 import type {Target,Reading} from './model.js';
 
 export async function probe(t:Target, request:typeof fetch=fetch, timeout=8000):Promise<Reading>{
@@ -26,9 +27,10 @@ export async function probe(t:Target, request:typeof fetch=fetch, timeout=8000):
         const bytes=part.value.subarray(0,remaining);
         remaining-=bytes.byteLength;
         text+=decoder.decode(bytes,{stream:true});
-        if(text.includes(t.contains))return result(null);
+        if(!t.assets && text.includes(t.contains))return result(null);
       }
-      return result('Missing content');
     } finally { await reader.cancel().catch(()=>{}); }
+    if(!text.includes(t.contains))return result('Missing content');
+    return result(t.assets?await checkAssets(text,t.url,request,signal):null);
   } catch { return result(signal.aborted?'Timeout':'Network error'); }
 }

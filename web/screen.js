@@ -73,6 +73,7 @@ function draw(){
   $('chart-name').append(text('span',wide?'Daily mean · ms':'Individual checks · ms'));
   $('plot').innerHTML=svg+'</svg>';
   $('caption').textContent=ok.length?'Successful responses only. '+(wide?'Days with readings':'Recorded checks')+' in this window: '+rows.length+'.':'No passing checks in this window.';
+  if(p.last?.issue)$('caption').textContent+=' Latest check · '+p.last.issue+'.';
   if(p.incident)$('caption').textContent+=' Latest incident started '+stamp(p.incident.start)+' UTC ('+p.incident.reason+')'+(p.incident.end?' and recovered '+stamp(p.incident.end)+' UTC.':'. Recovery unconfirmed.');
   $('values').replaceChildren(...rows.reverse().map(r=>{
     const tr=text('tr','');

@@ -1,6 +1,6 @@
 [
-  {"id":"portfolio","name":"Personal portfolio","url":"https://sudhanshu1402.github.io/","contains":"I build backends"},
-  {"id":"architecture","name":"System Design Portal","url":"https://system-design-portal.vercel.app/","contains":"Systems Architecture"},
-  {"id":"studio","name":"Keel playground","url":"https://sudhanshu1402.github.io/studio/","contains":"Keel playground"},
-  {"id":"recovery","name":"Crash lab","url":"https://sudhanshu1402.github.io/recovery/","contains":"Local crash experiment"}
+  {"id":"portfolio","name":"Personal portfolio","url":"https://sudhanshu1402.github.io/","contains":"I build backends","assets":true},
+  {"id":"architecture","name":"System Design Portal","url":"https://system-design-portal.vercel.app/","contains":"Systems Architecture","assets":true},
+  {"id":"studio","name":"Keel playground","url":"https://sudhanshu1402.github.io/studio/","contains":"Keel playground","assets":true},
+  {"id":"recovery","name":"Crash lab","url":"https://sudhanshu1402.github.io/recovery/","contains":"Local crash experiment","assets":true}
 ]
