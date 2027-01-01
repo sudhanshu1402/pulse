@@ -41,7 +41,9 @@ The Worker is a separate collector. It keeps 90 UTC day buckets and the most rec
 ## What counts as healthy
 
 - A check needs a 2xx response and a case-sensitive marker in the first 256 KiB of the body within eight seconds. Redirects fail. Pulse does not execute page JavaScript.
-- Response time runs from request start until the marker is found or the check fails. The public chart shows passing checks and daily means. The local dashboard reports the median of passing checks.
+- The four HTML targets also check same-origin stylesheet, script and image references. Pulse samples up to 128 bytes per file and checks status, MIME type and HTML fallbacks. Each page needs a stylesheet and a script. More than ten unique references fails the check before any asset request. The whole page shares the eight-second deadline.
+- This covers static tags in the first 256 KiB. It cannot detect a JavaScript exception, a missing dynamic import or a broken layout. The bounded parser assumes ordinary static markup and document-relative URLs.
+- Response time runs from request start until all enabled checks finish or the first one fails. The public chart shows passing checks and daily means. The local dashboard reports the median of passing checks.
 - A second failure within 7½ minutes confirms an incident. The first successful check resolves it. Duration starts at the first observed failure.
 - Missing checks stay blank. The percentage counts recorded checks and does not guarantee continuous availability. Readings older than 7½ minutes are marked unknown. A shared host or a local network outage can affect multiple pages.
 - Keep the target file trusted. Use public HTTPS pages you control, with no credentials or query parameters. Give a changed marker or address a fresh ID when switching targets. The public report includes page names, addresses, HTTP results and timing.

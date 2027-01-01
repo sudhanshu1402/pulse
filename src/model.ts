@@ -1,4 +1,4 @@
-export interface Target { id:string; name:string; url:string; contains:string }
+export interface Target { id:string; name:string; url:string; contains:string; assets?:true }
 export interface Reading { at:number; ms:number; code:number; issue:string|null }
 export interface Incident { start:number; confirmed:number; end:number|null; reason:string }
 export type State = 'unknown'|'up'|'pending'|'down';
@@ -13,7 +13,7 @@ export function targets(value:unknown):Target[] {
   if (!Array.isArray(value) || !value.length || value.length > 20) throw Error('Choose 1 to 20 targets');
   const ids=new Set<string>(), urls=new Set<string>();
   return value.map(t=>{
-    if (!t || typeof t.id!=='string' || !/^[a-z][a-z0-9-]{0,35}$/.test(t.id) ||
+    if (!t || (t.assets!==undefined && t.assets!==true) || typeof t.id!=='string' || !/^[a-z][a-z0-9-]{0,35}$/.test(t.id) ||
         typeof t.name!=='string' || !t.name.trim() || t.name.length>60 ||
         typeof t.url!=='string' || typeof t.contains!=='string' || !t.contains.trim() || t.contains.length>160) {
       throw Error('Invalid target definition');
@@ -22,7 +22,7 @@ export function targets(value:unknown):Target[] {
     if (u.protocol!=='https:' || u.username || u.password || u.search || u.hash || u.port ||
         ids.has(t.id) || urls.has(u.href)) throw Error('Use a unique public HTTPS address and ID');
     ids.add(t.id); urls.add(u.href);
-    return {id:t.id, name:t.name.trim(),url:u.href,contains:t.contains};
+    return {id:t.id, name:t.name.trim(),url:u.href,contains:t.contains,...(t.assets?{assets:true as const}:{})};
   });
 }
 
